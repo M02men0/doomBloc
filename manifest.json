@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "doomBloc",
+  "version": "1.0.0",
+  "description": "Simple, effective measures to block doomscrolling and eliminate online distractions.",
+  "permissions": [],
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_start"
+    }
+  ]
+}
