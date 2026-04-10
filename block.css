@@ -1,0 +1,14 @@
+/* Shorts blocking */
+
+a[href^="/shorts"] {
+  display: none !important;
+}
+
+ytd-reel-shelf-renderer,
+ytd-rich-shelf-renderer[is-shorts] {
+  display: none !important;
+}
+
+ytd-reel-item-renderer {
+  display: none !important;
+}

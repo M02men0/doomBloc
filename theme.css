@@ -1,0 +1,39 @@
+/* ===================================================
+   Visual Improvements
+   =================================================== */
+
+/* Smoother page background */
+ytd-app {
+  background-color: #0f0f0f;
+}
+
+/* Improve video title readability */
+h1.title.ytd-video-primary-info-renderer {
+  font-size: 1.1rem !important;
+  line-height: 1.5 !important;
+}
+
+/* Clean up the masthead / top bar */
+#masthead {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Slightly larger thumbnail hover shadow for better focus */
+ytd-thumbnail {
+  border-radius: 10px;
+  transition: box-shadow 0.2s ease;
+}
+
+ytd-thumbnail:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+}
+
+/* Improve subscription button contrast */
+ytd-subscribe-button-renderer tp-yt-paper-button {
+  border-radius: 20px !important;
+}
+
+/* Reduce visual noise in the comments section */
+#comments {
+  opacity: 0.95;
+}
