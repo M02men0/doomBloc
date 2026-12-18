@@ -1,76 +1,25 @@
-/* ===================================================
-   doomBloc – YouTube Visual Improvements & Reels Block
-   =================================================== */
-
-/* --- Hide YouTube Shorts / Reels sidebar entry --- */
-ytd-guide-entry-renderer a[title="Shorts"],
-ytd-mini-guide-entry-renderer a[title="Shorts"] {
-  display: none !important;
-}
-
-/* Hide the parent guide entry when it only contains the Shorts link */
-ytd-guide-entry-renderer:has(a[title="Shorts"]),
-ytd-mini-guide-entry-renderer:has(a[title="Shorts"]) {
-  display: none !important;
-}
-
-/* --- Hide Shorts shelves on the homepage and search results --- */
+/* Shelves and their layout wrappers, including dynamically inserted rows. */
+ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts], ytd-reel-shelf-renderer),
 ytd-rich-shelf-renderer[is-shorts],
-ytd-reel-shelf-renderer {
+ytd-reel-shelf-renderer,
+ytd-reel-item-renderer,
+ytm-shorts-lockup-view-model,
+ytm-shorts-lockup-view-model-v2,
+
+/* Hide the card, leaving links in comments and descriptions usable. */
+:is(ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer,
+    ytd-compact-video-renderer, yt-lockup-view-model):has(
+  a:is(#thumbnail, #video-title, .yt-lockup-view-model__title, .yt-lockup-view-model__content-image,
+       .shortsLockupViewModelHostEndpoint, .reel-item-endpoint):is([href^="/shorts/"], [href^="https://www.youtube.com/shorts/"])
+),
+ytd-rich-item-renderer:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
+
+/* Navigation, channel tabs and filter chips. */
+:is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer):has(
+  a:is([href="/shorts"], [href^="/shorts/"], [title="Shorts"])
+),
+yt-tab-shape[tab-title="Shorts"],
+yt-tab-shape:has(a[href$="/shorts"]),
+yt-chip-cloud-chip-renderer:has([title="Shorts"]) {
   display: none !important;
-}
-
-/* --- Hide individual Shorts / Reel video cards in feeds --- */
-ytd-reel-item-renderer {
-  display: none !important;
-}
-
-/* --- Hide Shorts tab in channel pages --- */
-yt-tab-shape[tab-title="Shorts"] {
-  display: none !important;
-}
-
-/* --- Hide the Shorts chip in the home feed filter bar --- */
-yt-chip-cloud-chip-renderer:has(yt-formatted-string[title="Shorts"]) {
-  display: none !important;
-}
-
-/* ===================================================
-   Visual Improvements
-   =================================================== */
-
-/* Smoother page background */
-ytd-app {
-  background-color: #0f0f0f;
-}
-
-/* Improve video title readability */
-h1.title.ytd-video-primary-info-renderer {
-  font-size: 1.1rem !important;
-  line-height: 1.5 !important;
-}
-
-/* Clean up the masthead / top bar */
-#masthead {
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) !important;
-}
-
-/* Slightly larger thumbnail hover shadow for better focus */
-ytd-thumbnail {
-  border-radius: 10px;
-  transition: box-shadow 0.2s ease;
-}
-
-ytd-thumbnail:hover {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
-}
-
-/* Improve subscription button contrast */
-ytd-subscribe-button-renderer tp-yt-paper-button {
-  border-radius: 20px !important;
-}
-
-/* Reduce visual noise in the comments section */
-#comments {
-  opacity: 0.95;
 }

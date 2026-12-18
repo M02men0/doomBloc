@@ -1,16 +1,20 @@
-// content.js
+(() => {
+  "use strict";
 
-import { createEngine } from "./core/engine.js";
-import { observeDOM } from "./core/observer.js";
+  function redirectShort() {
+    const url = new URL(location.href);
+    const match = /^\/shorts\/([\w-]{11})\/?$/.exec(url.pathname);
+    if (!match) return;
 
-import { youtubeRules } from "./rules/youtube.js";
+    // Keep timestamps, playlist context and fragments. The path wins over any v parameter.
+    url.pathname = "/watch";
+    url.searchParams.set("v", match[1]);
+    location.replace(url.href);
+  }
 
-const engine = createEngine([
-  youtubeRules
-]);
-
-// Initial run
-engine.processNode(document.body);
-
-// Observe SPA updates
-observeDOM(engine.processNode);
+  // YouTube can change routes without loading a new document.
+  window.navigation?.addEventListener("currententrychange", redirectShort);
+  document.addEventListener("yt-navigate-finish", redirectShort);
+  window.addEventListener("pageshow", redirectShort);
+  redirectShort();
+})();
